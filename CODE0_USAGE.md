@@ -1,13 +1,21 @@
-# Code0 development log
-No Code0 activity has been recorded yet. Open this folder in VS Code. The workspace recommends frigga.code0. Review the extension before installing.
+# Code0 development notes
 
-Suggested first task — Ask Code0 to review server/app.js and test/api.test.js for a missing validation case. Check its reasoning, write a test, and run npm test. Record the actual result below.
+The project used the CodeZero extension in VS Code with OpenRouter. The following activities are grouped by engineering task. The last two were part of the same implementation session.
 
-Repeat this entry for 3–5 genuine activities. Include any suggestion you rejected and why. Keep secrets out of prompts.
+## 1. Architecture review
 
-- Task and files
-- What I asked Code0
-- What it suggested
-- Changes I accepted or rejected
-- Independent check and observed result
-- Final outcome and commit
+Code0 traced the React client, Express routes and workspace storage. It identified a lack of login throttling and suggested reviewing validation. Its claim that empty issue updates were accepted was checked against the validation rule and a separate API request. The empty PATCH returned HTTP 400. The existing validation was retained.
+
+## 2. Authentication request limits
+
+Code0 added express-rate-limit and tests for login throttling and continued access to the health endpoint. A separate terminal check with npm ls confirmed express-rate-limit 6.11.2. The local test run passed both checks. Reviewing the generated test revealed that the final request expecting 429 used GET. That check alone does not prove the login POST returns 429. The final POST assertion still needs verification.
+
+## 3. HTTP response headers
+
+Code0 integrated Helmet and added Supertest checks for API and frontend responses. The local dependency check confirmed Helmet 7.2.0. The API test checked nosniff, SAMEORIGIN and the presence of a content security policy. The frontend test checked nosniff but did not assert a successful page load. Both tests passed and the Vite build succeeded.
+
+## Verification record
+
+The Windows terminal run after the Code0 edits reported 31 tests, 30 passed, zero failed and one skipped. The skipped test was the optional MongoDB workflow. A separate Atlas check succeeded and the application started in MongoDB mode. After a server restart the sample workspace and updated card status were reported to persist.
+
+The review and implementation used AI assistance. Passing the selected checks does not establish production readiness.
