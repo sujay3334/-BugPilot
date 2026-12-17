@@ -148,7 +148,7 @@ test("private history and status transitions", async () => {
   await api.delete(url).expect(200);
   assert.deepEqual(
     (await api.get("/api/activities")).body.map((x) => x.action),
-    ["Deleted issue", "To do → In progress", "Created issue"],
+    ["Deleted issue", "To do \u2192 In progress", "Created issue"],
   );
   await other.get("/api/activities").expect(200, []);
 });
@@ -212,7 +212,7 @@ test("rate limiting kicks in on login after threshold", async () => {
   }
   // Now the next request should be rate limited.
   const res = await secureAgent()
-    .get("/api/auth/login")
+    .post("/api/auth/login")
     .send(user)
     .expect(429);
   assert.match(res.body.error, /Too many login attempts/i);
