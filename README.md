@@ -65,7 +65,6 @@ Designed for local use. The signing key rotates when the backend restarts, so pe
 
 ## Screenshots
 
-![BugPilot screen 1](docs/screenshots/Screenshot%202026-12-17%20020353.png)
 
 ![BugPilot screen 2](docs/screenshots/Screenshot%202026-12-17%20021337.png)
 
